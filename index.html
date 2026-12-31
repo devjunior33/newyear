@@ -1,16 +1,513 @@
-<!DOCTYPE html>
-<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vœux 2027 — Hommage aux Hautes Autorités</title>
-<style>
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#080f20;color:#f6f0e3;font-family:Georgia,serif}header{display:flex;justify-content:space-between;align-items:center;padding:20px 7%;border-bottom:1px solid #c8a45c55;position:relative;z-index:2}a{color:#e9c778;text-decoration:none}nav{display:flex;gap:20px;font:14px Arial,sans-serif} .brand{color:#e9c778;letter-spacing:3px;font-weight:bold}.hero{position:relative;overflow:hidden;min-height:82vh;display:grid;place-items:center;text-align:center;padding:65px 20px;background:radial-gradient(ellipse at 50% 28%,#263a5a 0%,#101c34 44%,#080f20 85%)}.hero:before{content:"";position:absolute;inset:18px;border:1px solid #c8a45c55;pointer-events:none}.content{position:relative;z-index:1;max-width:900px}.eyebrow{font:600 12px Arial,sans-serif;letter-spacing:4px;text-transform:uppercase;color:#e9c778}.year{font-size:clamp(90px,19vw,210px);line-height:1;color:#e9c778;letter-spacing:-7px;text-shadow:0 0 35px #d7ac5555;margin:20px 0}h1{font-size:clamp(30px,5vw,62px);font-weight:normal;margin:15px 0}p{line-height:1.8;font-size:clamp(16px,2vw,20px)}.rule{width:100px;height:2px;background:#d7ac55;margin:22px auto}.btn{display:inline-block;background:linear-gradient(120deg,#f2d58b,#b98c38);color:#111a2b;border:0;border-radius:4px;padding:15px 26px;font:600 15px Arial,sans-serif;cursor:pointer;margin:14px 5px}.count{display:flex;justify-content:center;gap:12px;margin:24px auto;flex-wrap:wrap}.unit{border:1px solid #c8a45c66;background:#0b1429aa;border-radius:8px;min-width:68px;padding:10px}.unit b{display:block;font-size:25px;color:#f0d18b}.unit small{font:11px Arial,sans-serif;text-transform:uppercase;letter-spacing:1px}section.message{padding:85px 20px;text-align:center;background:#101b30}.letter{max-width:760px;margin:auto;border:1px solid #b8945055;padding:clamp(24px,6vw,65px);background:linear-gradient(145deg,#1b2a42,#101a2e);box-shadow:0 20px 50px #0004}.letter h2{font-size:clamp(28px,4vw,44px);font-weight:normal;color:#e9c778}.signature{font-style:italic;color:#e9c778}footer{text-align:center;padding:25px;color:#c5bca8;font:13px Arial,sans-serif}canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none} @media(max-width:500px){header{padding:15px 4%}.brand{letter-spacing:1px}nav{gap:10px}.hero:before{inset:8px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}canvas{display:none}}
-</style></head><body>
-<header><span class="brand">✦ VŒUX 2027</span><nav><a href="#accueil">Accueil</a><a href="#voeux">Les vœux</a></nav></header>
-<main><section class="hero" id="accueil"><canvas id="stars" aria-hidden="true"></canvas><div class="content"><div class="eyebrow">Hommage aux Hautes Autorités</div><div class="year">2027</div><h1>Bonne et heureuse année</h1><div class="rule"></div><p>Respect, considération et vœux de réussite.</p><div class="count" id="count" aria-label="Compte à rebours"></div><a class="btn" href="#voeux">Découvrir les vœux ↓</a></div></section>
-<section class="message" id="voeux"><article class="letter"><div class="eyebrow">Message officiel de vœux</div><h2>À nos Hautes Autorités</h2><div class="rule"></div><p>En cette nouvelle année 2027, nous adressons à nos Hautes Autorités nos vœux les plus respectueux de santé, de paix, de bonheur et de réussite.</p><p>Que cette année soit marquée par la sagesse, l’unité, la prospérité et l’accomplissement de vos nobles missions au service de la collectivité.</p><p>Que 2027 ouvre de nouvelles perspectives et soit une année de progrès et d’espérance pour tous.</p><p class="signature">Avec notre profonde considération.</p><button class="btn" id="share">Partager les vœux</button><p id="feedback" role="status"></p></article></section></main>
-<footer>✦ Vœux de Nouvel An 2027 ✦</footer>
-<script>
-const count=document.getElementById('count'),target=new Date(2027,0,1).getTime();
-function tick(){let s=Math.max(0,Math.floor((target-Date.now())/1000));if(!s){count.innerHTML='<span class="eyebrow">Bienvenue en 2027</span>';return}let vals=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];count.innerHTML=vals.map((v,i)=>'<div class="unit"><b>'+String(v).padStart(2,'0')+'</b><small>'+['Jours','Heures','Minutes','Secondes'][i]+'</small></div>').join('')}tick();setInterval(tick,1000);
-document.getElementById('share').onclick=async()=>{let data={title:'Vœux 2027',text:'Bonne et heureuse année 2027 à nos Hautes Autorités !',url:location.href};try{if(navigator.share)await navigator.share(data);else if(navigator.clipboard){await navigator.clipboard.writeText(data.text+' '+data.url);document.getElementById('feedback').textContent='Lien et message copiés.'}else document.getElementById('feedback').textContent=data.text}catch(e){}};
-const c=document.getElementById('stars'),ctx=c.getContext('2d');let stars=[];function resize(){c.width=c.clientWidth;c.height=c.clientHeight;stars=Array.from({length:65},()=>({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*1.8+.3,v:Math.random()*.25+.08}))}resize();window.addEventListener('resize',resize);function draw(){ctx.clearRect(0,0,c.width,c.height);for(let s of stars){ctx.beginPath();ctx.fillStyle='#e9c77899';ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();s.y-=s.v;if(s.y<0)s.y=c.height}requestAnimationFrame(draw)}if(!matchMedia('(prefers-reduced-motion: reduce)').matches)draw();
-</script></body></html>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Vœux 2027 • devJunior</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: #f8f4e9;
+        font-family: Georgia, serif;
+        background:
+          radial-gradient(ellipse at 15% 15%, #354c7a, transparent 45%),
+          radial-gradient(ellipse at 85% 75%, #573c70, transparent 42%),
+          linear-gradient(140deg, #071322, #122440 55%, #091324);
+        background-attachment: fixed;
+      }
+      body:before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: radial-gradient(#f4d58b 1px, transparent 1px);
+        background-size: 65px 65px;
+        opacity: 0.15;
+      }
+      main {
+        position: relative;
+        max-width: 850px;
+        margin: auto;
+        padding: 30px 20px 45px;
+        text-align: center;
+      }
+      .tag {
+        font:
+          600 11px Arial,
+          sans-serif;
+        letter-spacing: 3px;
+        text-transform: uppercase;
+        color: #f1d18b;
+      }
+      h1 {
+        font-size: clamp(29px, 5vw, 48px);
+        font-weight: normal;
+        margin: 12px 0 6px;
+      }
+      .sub {
+        font:
+          14px Arial,
+          sans-serif;
+        color: #d9dfeb;
+        margin: 8px 0 25px;
+      }
+      .stage {
+        perspective: 1200px;
+        position: relative;
+        margin: 0 auto;
+        max-width: 610px;
+        height: clamp(390px, 55vw, 460px);
+        touch-action: pan-y;
+      }
+      .cube {
+        position: absolute;
+        inset: 0;
+        transform-style: preserve-3d;
+      }
+      .face {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        padding: 24px 28px;
+        backface-visibility: hidden;
+        -webkit-backface-visibility: hidden;
+        border: 1px solid #e8d5a877;
+        border-radius: 24px;
+        background: linear-gradient(
+          145deg,
+          rgba(115, 141, 180, 0.42),
+          rgba(20, 34, 61, 0.76)
+        );
+        box-shadow:
+          inset 0 1px 1px #ffffff66,
+          0 20px 50px #0004;
+        backdrop-filter: blur(22px);
+        -webkit-backdrop-filter: blur(22px);
+        overflow: hidden;
+      }
+      .face:before {
+        content: "";
+        position: absolute;
+        inset: 9px;
+        border: 1px solid #e6c67e44;
+        border-radius: 17px;
+        pointer-events: none;
+      }
+      .face > * {
+        position: relative;
+      }
+      .year {
+        font-size: clamp(64px, 13vw, 112px);
+        line-height: 1;
+        color: #f1d18b;
+        text-shadow: 0 0 28px #d9a94f55;
+        margin: 8px 0;
+      }
+      .face h2 {
+        font-weight: normal;
+        font-size: clamp(22px, 4vw, 34px);
+        margin: 8px 0;
+        color: #fff5df;
+      }
+      .face p {
+        font-size: clamp(15px, 2.5vw, 19px);
+        line-height: 1.5;
+        margin: 8px 0;
+        max-width: 490px;
+      }
+      .sig {
+        color: #f1d18b;
+        font-style: italic;
+        margin-top: 12px;
+      }
+      .sig strong {
+        display: block;
+        font-size: 23px;
+      }
+      .controls {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        margin: 22px 0 12px;
+      }
+      .glass,
+      button {
+        border: 1px solid #e4cf9d66;
+        background: #ffffff12;
+        color: #fff3d5;
+        border-radius: 12px;
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+      }
+      button {
+        font:
+          600 15px Arial,
+          sans-serif;
+        padding: 12px 18px;
+        cursor: pointer;
+      }
+      button:hover {
+        background: #ffffff25;
+      }
+      button:focus-visible,
+      input:focus-visible {
+        outline: 2px solid #f1d18b;
+        outline-offset: 3px;
+      }
+      .arrow {
+        font-size: 23px;
+        min-width: 48px;
+        padding: 8px;
+      }
+      .dots {
+        display: flex;
+        gap: 7px;
+        justify-content: center;
+        align-items: center;
+      }
+      .dot {
+        width: 9px;
+        height: 9px;
+        padding: 0;
+        border-radius: 50%;
+        background: #ffffff44;
+        border: 0;
+      }
+      .dot.active {
+        background: #f1d18b;
+        width: 23px;
+        border-radius: 9px;
+      }
+      .share {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 20px;
+      }
+      .primary {
+        background: linear-gradient(120deg, #f4d78e, #c69a48);
+        color: #142036;
+        border: 0;
+      }
+      .note,
+      #status {
+        font:
+          13px/1.5 Arial,
+          sans-serif;
+        color: #d9dfeb;
+      }
+      .settings {
+        margin: 20px auto 0;
+        max-width: 610px;
+        padding: 16px;
+        text-align: left;
+        font:
+          14px Arial,
+          sans-serif;
+      }
+      .settings label {
+        display: block;
+        margin-bottom: 7px;
+      }
+      .settings input {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid #e4cf9d66;
+        border-radius: 8px;
+        background: #101b30;
+        color: white;
+        font: inherit;
+      }
+      footer {
+        margin-top: 24px;
+        font:
+          12px Arial,
+          sans-serif;
+        color: #d2c5a8;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          scroll-behavior: auto !important;
+        }
+      }
+      @media (max-width: 420px) {
+        main {
+          padding: 22px 12px;
+        }
+        .face {
+          padding: 20px 17px;
+        }
+        .stage {
+          height: 410px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div class="tag">✦ Vœux de nouvel an ✦</div>
+      <h1>Une année de lumière</h1>
+      <p class="sub">Faites défiler les cartes de vœux</p>
+      <div class="stage" id="stage" aria-label="Carrousel de cartes de vœux">
+        <div class="cube" id="cube">
+          <article class="face" id="front"></article>
+          <article class="face" id="next" aria-hidden="true"></article>
+        </div>
+      </div>
+      <div class="controls">
+        <button class="arrow" id="prev" aria-label="Carte précédente">‹</button>
+        <div class="dots" id="dots"></div>
+        <button class="arrow" id="forward" aria-label="Carte suivante">
+          ›
+        </button>
+      </div>
+      <div class="share">
+        <button class="primary" id="whatsapp">Partager sur WhatsApp</button
+        ><button id="share">Partager</button
+        ><button id="copy">Copier le texte</button
+        ><button id="play">Pause du défilement</button>
+      </div>
+      <div class="settings glass">
+        <label for="sender">Signature de l’expéditeur</label
+        ><input id="sender" value="devJunior" maxlength="80" />
+      </div>
+      <p class="note">
+        Le partage du lien de la carte nécessite un hébergement web. Sinon, le
+        message peut être partagé en texte.
+      </p>
+      <p id="status" role="status"></p>
+      <footer>✦ Vœux 2027 • devJunior ✦</footer>
+    </main>
+    <script>
+      const cards = [
+        [
+          "À toutes et à tous",
+          "En cette nouvelle année 2027, j’adresse à chacun et chacune mes vœux les plus sincères. Que cette année vous apporte santé, paix, bonheur et réussite.",
+        ],
+        [
+          "À ma chère famille",
+          "Merci pour votre affection et votre soutien. Que 2027 renforce nos liens et nous réunisse dans la joie, la santé et la prospérité.",
+        ],
+        [
+          "À mes amis et proches",
+          "Merci pour votre présence et les beaux moments partagés. Que cette nouvelle année nous réserve de belles réussites et de nouvelles aventures.",
+        ],
+        [
+          "À mes chers enseignants",
+          "À mes enseignants du collège, du lycée et du campus, je présente mes vœux les plus sincères. Merci pour votre dévouement, vos enseignements et votre accompagnement. Que 2027 vous apporte santé, paix et réussite.",
+        ],
+        [
+          "À nos Hautes Autorités",
+          "En cette nouvelle année, je présente à nos Hautes Autorités mes vœux les plus respectueux. Puisse 2027 être une année de sagesse, de paix et de succès dans l’accomplissement de vos nobles missions.",
+        ],
+      ];
+      const $ = (id) => document.getElementById(id),
+        front = $("front"),
+        next = $("next"),
+        cube = $("cube"),
+        stage = $("stage"),
+        reduce = matchMedia("(prefers-reduced-motion: reduce)");
+      const params = new URLSearchParams(location.search);
+      let index = Math.max(
+        0,
+        Math.min(cards.length - 1, Number(params.get("carte")) || 0),
+      );
+      index = Math.floor(index);
+      $("sender").value = params.get("nom") || "devJunior";
+      let busy = false,
+        playing = !reduce.matches,
+        interval = null,
+        revision = 0;
+      function name() {
+        return $("sender").value.trim() || "devJunior";
+      }
+      function render(el, i) {
+        el.replaceChildren();
+        for (const [tag, cls, txt] of [
+          ["div", "tag", "✦ Vœux de nouvel an ✦"],
+          ["div", "year", "2027"],
+          ["h2", "", cards[i][0]],
+          ["p", "", cards[i][1]],
+          ["div", "sig", "Avec mes sincères vœux,"],
+        ]) {
+          let n = document.createElement(tag);
+          n.className = cls;
+          n.textContent = txt;
+          el.append(n);
+        }
+        let s = document.createElement("strong");
+        s.textContent = name();
+        el.lastChild.append(s);
+      }
+      function dots() {
+        let d = $("dots");
+        d.replaceChildren();
+        cards.forEach((c, i) => {
+          let b = document.createElement("button");
+          b.className = "dot" + (i === index ? " active" : "");
+          b.setAttribute("aria-label", c[0]);
+          b.setAttribute("aria-current", i === index ? "true" : "false");
+          b.onclick = () => go(i, i > index ? 1 : -1);
+          d.append(b);
+        });
+      }
+      function reset() {
+        cube.style.transition = "none";
+        cube.style.transform = "none";
+        front.style.transform = "none";
+        next.style.transform = "none";
+        next.style.visibility = "hidden";
+        render(front, index);
+        dots();
+      }
+      function go(i, dir) {
+        if (busy || i === index) return;
+        busy = true;
+        let w = stage.clientWidth / 2;
+        render(next, i);
+        next.style.visibility = "visible";
+        if (reduce.matches) {
+          index = i;
+          reset();
+          busy = false;
+          return;
+        }
+        cube.style.transition = "none";
+        front.style.transform = "translateZ(" + w + "px)";
+        next.style.transform =
+          "rotateY(" + dir * 90 + "deg) translateZ(" + w + "px)";
+        cube.style.transform = "translateZ(-" + w + "px) rotateY(0deg)";
+        void cube.offsetWidth;
+        cube.style.transition = "transform 850ms cubic-bezier(.22,.68,.22,1)";
+        cube.style.transform =
+          "translateZ(-" + w + "px) rotateY(" + -dir * 90 + "deg)";
+        setTimeout(() => {
+          index = i;
+          reset();
+          busy = false;
+        }, 880);
+      }
+      function step(d) {
+        go((index + d + cards.length) % cards.length, d);
+      }
+      function timer() {
+        clearInterval(interval);
+        $("play").textContent = playing
+          ? "Pause du défilement"
+          : "Reprendre le défilement";
+        if (playing) interval = setInterval(() => step(1), 6500);
+      }
+      $("prev").onclick = () => {
+        step(-1);
+        timer();
+      };
+      $("forward").onclick = () => {
+        step(1);
+        timer();
+      };
+      $("play").onclick = () => {
+        playing = !playing;
+        timer();
+      };
+      $("sender").oninput = () => {
+        render(front, index);
+        if (busy) render(next, (index + 1) % cards.length);
+      };
+      function message() {
+        return (
+          "Bonne et heureuse année 2027 !\\n" +
+          cards[index][0] +
+          "\\n\\n" +
+          cards[index][1] +
+          "\\n\\nAvec mes sincères vœux,\\n" +
+          name()
+        );
+      }
+      function link() {
+        if (!/^https?:$/.test(location.protocol)) return "";
+        let u = new URL(location.href);
+        u.searchParams.set("carte", index);
+        u.searchParams.set("nom", name());
+        return u.href;
+      }
+      async function copy(t) {
+        try {
+          await navigator.clipboard.writeText(t);
+          $("status").textContent = "Message copié.";
+        } catch (e) {
+          let a = document.createElement("textarea");
+          a.value = t;
+          document.body.append(a);
+          a.select();
+          let ok = false;
+          try {
+            ok = document.execCommand("copy");
+          } catch (_) {}
+          a.remove();
+          $("status").textContent = ok
+            ? "Message copié."
+            : "Copie indisponible sur ce navigateur.";
+        }
+      }
+      $("copy").onclick = () => copy(message());
+      $("whatsapp").onclick = () => {
+        let t = message(),
+          u = link();
+        window.open(
+          "https://wa.me/?text=" + encodeURIComponent(t + (u ? "\\n" + u : "")),
+          "_blank",
+          "noopener,noreferrer",
+        );
+      };
+      $("share").onclick = async () => {
+        let t = message(),
+          u = link();
+        if (navigator.share) {
+          try {
+            await navigator.share({
+              title: "Vœux 2027",
+              text: t,
+              ...(u ? { url: u } : {}),
+            });
+            return;
+          } catch (e) {
+            if (e.name === "AbortError") return;
+          }
+        }
+        await copy(t + (u ? "\\n" + u : ""));
+      };
+      let start = null;
+      stage.addEventListener(
+        "touchstart",
+        (e) => {
+          start = e.touches[0].clientX;
+        },
+        { passive: true },
+      );
+      stage.addEventListener(
+        "touchend",
+        (e) => {
+          if (start === null) return;
+          let dx = e.changedTouches[0].clientX - start;
+          if (Math.abs(dx) > 45) {
+            step(dx < 0 ? 1 : -1);
+            timer();
+          }
+          start = null;
+        },
+        { passive: true },
+      );
+      reset();
+      timer();
+    </script>
+  </body>
+</html>
