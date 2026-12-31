@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Un message spécial pour vous souhaiter une merveilleuse année 2027.">
+  <title>Bonne Année 2027</title>
+  <style>
+    :root {
+      --gold: #d9b56d;
+      --gold-light: #f7e6b5;
+      --bg: #080808;
+      --muted: #c9c0ae;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; min-height: 100vh; color: #fff;
+      font-family: Georgia, "Times New Roman", serif;
+      background:
+        radial-gradient(ellipse at 50% 42%, rgba(130,91,34,.22), transparent 48%),
+        radial-gradient(ellipse at 10% 90%, rgba(92,64,28,.14), transparent 38%),
+        var(--bg);
+      overflow-x: hidden;
+    }
+    #fireworks { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+    .page { position: relative; z-index: 1; min-height: 100vh; display: flex; flex-direction: column; }
+    header { padding: 24px 7vw; display: flex; justify-content: space-between; align-items: center; }
+    .brand { color: var(--gold); font: 12px/1.4 Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    .year-tag { color: var(--muted); font: 11px Arial, sans-serif; letter-spacing: .18em; }
+    main { width: min(900px, 92%); margin: auto; padding: 46px 0 72px; text-align: center; }
+    .eyebrow { color: var(--gold); text-transform: uppercase; letter-spacing: .34em; font: 11px Arial, sans-serif; margin-bottom: 26px; }
+    .ornament { color: var(--gold); font-size: 22px; letter-spacing: .5em; margin: 0 0 18px .5em; }
+    h1 { margin: 0; font-weight: 400; line-height: .98; }
+    h1 .small { display: block; font-size: clamp(34px, 7vw, 72px); color: #fff; }
+    h1 .big {
+      display: block; font-size: clamp(92px, 22vw, 210px); letter-spacing: -.075em;
+      color: var(--gold-light);
+      text-shadow: 0 0 24px rgba(217,181,109,.22), 0 7px 40px rgba(0,0,0,.8);
+    }
+    .rule { width: 82px; height: 1px; margin: 26px auto; background: linear-gradient(90deg, transparent, var(--gold), transparent); }
+    .intro { max-width: 610px; margin: 0 auto; color: #ddd5c5; font-size: clamp(16px, 2.4vw, 20px); line-height: 1.75; }
+    .countdown { display: flex; justify-content: center; gap: clamp(14px, 4vw, 38px); margin: 36px 0 30px; font-family: Arial, sans-serif; }
+    .unit { min-width: 52px; }
+    .number { color: var(--gold-light); font-size: clamp(25px, 5vw, 39px); font-weight: 300; font-variant-numeric: tabular-nums; }
+    .unit-label { color: #9d9586; font-size: 9px; letter-spacing: .2em; text-transform: uppercase; margin-top: 7px; }
+    .actions { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    button {
+      border: 1px solid var(--gold); padding: 14px 22px; min-height: 48px;
+      background: transparent; color: var(--gold-light); cursor: pointer;
+      font: 11px Arial, sans-serif; letter-spacing: .13em; text-transform: uppercase;
+      transition: .25s ease;
+    }
+    button.primary { background: var(--gold); color: #17120a; }
+    button:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(217,181,109,.18); }
+    button:focus-visible { outline: 2px solid white; outline-offset: 4px; }
+    .message {
+      display: none; max-width: 650px; margin: 32px auto 0; padding: 25px;
+      border: 1px solid rgba(217,181,109,.42); background: rgba(12,10,7,.78);
+      color: #e8dfcf; font-size: 17px; line-height: 1.8; animation: appear .7s ease both;
+    }
+    .message.show { display: block; }
+    .signature { margin-top: 22px; color: var(--gold); font-style: italic; font-size: 18px; }
+    .voice-controls { display: none; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+    .voice-controls.show { display: flex; }
+    .voice-controls button { min-width: 125px; padding: 11px 15px; font-size: 10px; }
+    .voice-status { min-height: 18px; margin-top: 12px; color: #a99d86; font: 11px Arial, sans-serif; letter-spacing: .06em; }
+    footer { padding: 22px; text-align: center; color: #817969; font: 10px Arial, sans-serif; letter-spacing: .16em; text-transform: uppercase; }
+    .sparkle { color: var(--gold); }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 480px) {
+      header { padding: 20px 5vw; }
+      main { padding-top: 30px; }
+      .eyebrow { letter-spacing: .2em; }
+      .countdown { gap: 15px; }
+      button { width: 100%; max-width: 290px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="page">
+    <header>
+      <div class="brand">Un message pour vous</div>
+      <div class="year-tag">ÉDITION · 2027</div>
+    </header>
+
+    <main>
+      <div class="eyebrow">Que la nouvelle année commence</div>
+      <div class="ornament" aria-hidden="true">✦ ✧ ✦</div>
+      <h1><span class="small">Bonne et heureuse</span><span class="big">2027</span></h1>
+      <div class="rule"></div>
+      <p class="intro">Une nouvelle année, une nouvelle page à écrire. Que 2027 vous apporte la paix, la santé, la joie et de belles réussites.</p>
+
+      <div class="countdown" aria-label="Compte à rebours avant 2027">
+        <div class="unit"><div class="number" id="days">00</div><div class="unit-label">Jours</div></div>
+        <div class="unit"><div class="number" id="hours">00</div><div class="unit-label">Heures</div></div>
+        <div class="unit"><div class="number" id="minutes">00</div><div class="unit-label">Minutes</div></div>
+        <div class="unit"><div class="number" id="seconds">00</div><div class="unit-label">Secondes</div></div>
+      </div>
+
+      <div class="actions">
+        <button class="primary" id="revealBtn">Découvrir mes vœux</button>
+        <button id="shareBtn">Partager le site ↗</button>
+      </div>
+
+      <section class="message" id="wishMessage" aria-live="polite">
+        À vous et à toutes les personnes qui vous sont chères : que chaque jour de cette année soit rempli d'espoir, de courage et d'occasions de sourire. Que vos projets avancent, que vos efforts portent leurs fruits et que la sérénité accompagne votre chemin.
+        <div class="signature">Avec mes meilleurs vœux,<br><span id="signatureName">Votre nom</span></div>
+      </section>
+      <div class="voice-controls" id="voiceControls" aria-label="Commandes de lecture audio">
+        <button class="primary" id="playBtn">▶ Écouter</button>
+        <button id="pauseBtn">Ⅱ Pause</button>
+        <button id="stopBtn">■ Arrêter</button>
+      </div>
+      <div class="voice-status" id="voiceStatus" aria-live="polite"></div>
+    </main>
+    <footer><span class="sparkle">✦</span> Une pensée sincère pour chacun de vous <span class="sparkle">✦</span></footer>
+  </div>
+
+  <script>
+    // Personnalisez cette ligne avec votre nom avant de publier le site.
+    const NOM_PERSONNEL = "Votre nom";
+    document.getElementById("signatureName").textContent = NOM_PERSONNEL;
+
+    const target = new Date(2027, 0, 1, 0, 0, 0).getTime();
+    const ids = ["days", "hours", "minutes", "seconds"];
+    function updateCountdown() {
+      const remaining = Math.max(0, target - Date.now());
+      const values = [
+        Math.floor(remaining / 86400000),
+        Math.floor((remaining % 86400000) / 3600000),
+        Math.floor((remaining % 3600000) / 60000),
+        Math.floor((remaining % 60000) / 1000)
+      ];
+      ids.forEach((id, i) => document.getElementById(id).textContent = String(values[i]).padStart(2, "0"));
+      if (remaining === 0) document.querySelector(".eyebrow").textContent = "Bienvenue en 2027";
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    const panel = document.getElementById("wishMessage");
+    const voiceControls = document.getElementById("voiceControls");
+    const voiceStatus = document.getElementById("voiceStatus");
+    let currentUtterance = null;
+
+    function getWishText() {
+      return "À vous et à toutes les personnes qui vous sont chères : que chaque jour de cette année soit rempli d'espoir, de courage et de belles occasions de sourire. Que vos projets avancent, que vos efforts portent leurs fruits et que la sérénité accompagne votre chemin. Avec mes meilleurs vœux, " + NOM_PERSONNEL + ". Bonne et heureuse année 2027 !";
+    }
+
+    function speakWishes() {
+      if (!("speechSynthesis" in window)) {
+        voiceStatus.textContent = "La lecture vocale n'est pas prise en charge par ce navigateur.";
+        return;
+      }
+      window.speechSynthesis.cancel();
+      currentUtterance = new SpeechSynthesisUtterance(getWishText());
+      currentUtterance.lang = "fr-FR";
+      currentUtterance.rate = 0.88;
+      currentUtterance.pitch = 1;
+      const voices = window.speechSynthesis.getVoices();
+      const frenchVoice = voices.find(v => v.lang.toLowerCase().startsWith("fr"));
+      if (frenchVoice) currentUtterance.voice = frenchVoice;
+      currentUtterance.onstart = () => voiceStatus.textContent = "Lecture des vœux en cours…";
+      currentUtterance.onend = () => voiceStatus.textContent = "Lecture terminée. Bonne année 2027 !";
+      currentUtterance.onerror = () => voiceStatus.textContent = "La lecture a rencontré un problème. Appuyez sur Écouter pour réessayer.";
+      window.speechSynthesis.speak(currentUtterance);
+    }
+
+    document.getElementById("revealBtn").addEventListener("click", () => {
+      panel.classList.add("show");
+      voiceControls.classList.add("show");
+      document.getElementById("revealBtn").textContent = "Mes vœux sont affichés";
+      speakWishes();
+    });
+
+    document.getElementById("playBtn").addEventListener("click", speakWishes);
+    document.getElementById("pauseBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window && window.speechSynthesis.speaking) {
+        if (window.speechSynthesis.paused) {
+          window.speechSynthesis.resume();
+          voiceStatus.textContent = "Lecture reprise…";
+        } else {
+          window.speechSynthesis.pause();
+          voiceStatus.textContent = "Lecture en pause.";
+        }
+      }
+    });
+    document.getElementById("stopBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+      voiceStatus.textContent = "Lecture arrêtée.";
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", async () => {
+      const shareData = { title: "Bonne Année 2027", text: "Je vous souhaite une merveilleuse année 2027 ! Découvrez mes vœux :", url: location.href };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else {
+          await navigator.clipboard.writeText(location.href);
+          alert("Le lien du site a été copié.");
+        }
+      } catch (error) {
+        if (error.name !== "AbortError") alert("Copiez le lien depuis la barre d'adresse pour le partager.");
+      }
+    });
+
+    // Feux d'artifice légers dessinés sur canvas.
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+    let particles = [];
+    function resize() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = innerWidth * dpr; canvas.height = innerHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener("resize", resize); resize();
+    function burst(x, y) {
+      const colors = ["#f7e6b5", "#d9b56d", "#fff2cf", "#b98b43"];
+      for (let i = 0; i < 48; i++) {
+        const angle = Math.random() * Math.PI * 2, speed = 1 + Math.random() * 3;
+        particles.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 55 + Math.random() * 25, color: colors[Math.floor(Math.random() * colors.length)] });
+      }
+    }
+    let lastBurst = 0;
+    function animate(time) {
+      ctx.clearRect(0, 0, innerWidth, innerHeight);
+      if (time - lastBurst > 950) {
+        burst(innerWidth * (.18 + Math.random() * .64), innerHeight * (.12 + Math.random() * .42));
+        lastBurst = time;
+      }
+      particles = particles.filter(p => p.life > 0);
+      particles.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.vy += .018; p.life--;
+        ctx.globalAlpha = Math.max(0, p.life / 75);
+        ctx.fillStyle = p.color; ctx.beginPath(); ctx.arc(p.x, p.y, 1.6, 0, Math.PI * 2); ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) requestAnimationFrame(animate);
+  </script>
+</body>
+</html>
