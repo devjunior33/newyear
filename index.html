@@ -62,6 +62,16 @@
     }
     .message.show { display: block; }
     .signature { margin-top: 22px; color: var(--gold); font-style: italic; font-size: 18px; }
+    .wish-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; max-width:760px; margin:30px auto 0; text-align:left; }
+    .wish-card { padding:22px; min-height:145px; border:1px solid rgba(217,181,109,.35); background:linear-gradient(145deg,rgba(45,34,18,.8),rgba(10,9,8,.9)); }
+    .wish-card h3 { margin:0 0 10px; color:var(--gold); font-weight:400; font-size:19px; }
+    .wish-card p { margin:0; color:#d9d0bf; font-size:15px; line-height:1.7; }
+    .launch-count { display:none; position:fixed; inset:0; z-index:10; background:rgba(5,5,5,.94); align-items:center; justify-content:center; flex-direction:column; }
+    .launch-count.show { display:flex; }
+    .launch-number { color:#f7e6b5; font-size:clamp(120px,30vw,230px); text-shadow:0 0 55px rgba(217,181,109,.65); }
+    .launch-caption { color:var(--gold); font:11px Arial,sans-serif; letter-spacing:.3em; text-transform:uppercase; }
+    .music-note { color:#a99d86; font:11px Arial,sans-serif; margin-top:14px; }
+    @media (max-width:600px) { .wish-grid { grid-template-columns:1fr; } }
     .voice-controls { display: none; justify-content: center; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
     .voice-controls.show { display: flex; }
     .voice-controls button { min-width: 125px; padding: 11px 15px; font-size: 10px; }
@@ -83,6 +93,7 @@
 </head>
 <body>
   <canvas id="fireworks" aria-hidden="true"></canvas>
+  <div class="launch-count" id="launchCount" aria-live="assertive"><div class="launch-number" id="launchNumber">3</div><div class="launch-caption">La fête commence…</div></div>
   <div class="page">
     <header>
       <div class="brand">Un message pour vous</div>
@@ -109,9 +120,17 @@
       </div>
 
       <section class="message" id="wishMessage" aria-live="polite">
-        À vous et à toutes les personnes qui vous sont chères : que chaque jour de cette année soit rempli d'espoir, de courage et d'occasions de sourire. Que vos projets avancent, que vos efforts portent leurs fruits et que la sérénité accompagne votre chemin.
+        <div class="wish-grid">
+          <article class="wish-card"><h3>✦ Santé & paix</h3><p>Que la santé vous accompagne, que la paix habite votre cœur et que chaque journée vous apporte sérénité et énergie.</p></article>
+          <article class="wish-card"><h3>✦ Réussite & projets</h3><p>Que vos efforts portent leurs fruits, que vos projets prennent vie et que de nouvelles portes s'ouvrent devant vous.</p></article>
+          <article class="wish-card"><h3>✦ Amour & famille</h3><p>Que votre maison soit remplie d'amour, de respect, de chaleur et de moments précieux avec ceux qui vous sont chers.</p></article>
+          <article class="wish-card"><h3>✦ Joie & amitié</h3><p>Que les sourires soient nombreux, que les belles rencontres se multiplient et que l'amitié illumine votre chemin.</p></article>
+          <article class="wish-card"><h3>✦ Courage & espoir</h3><p>Que le courage vous accompagne dans les défis et que l'espoir vous aide à avancer avec confiance vers demain.</p></article>
+          <article class="wish-card"><h3>✦ Bonheur & abondance</h3><p>Que 2027 vous apporte de belles occasions, des réussites durables et mille raisons de remercier la vie.</p></article>
+        </div>
         <div class="signature">Avec mes meilleurs vœux,<br><span id="signatureName">Votre nom</span></div>
       </section>
+      <div class="music-note" id="musicStatus">♫ Une mélodie festive originale accompagnera vos vœux.</div>
       <div class="voice-controls" id="voiceControls" aria-label="Commandes de lecture audio">
         <button class="primary" id="playBtn">▶ Écouter</button>
         <button id="pauseBtn">Ⅱ Pause</button>
@@ -149,33 +168,61 @@
     let currentUtterance = null;
 
     function getWishText() {
-      return "À vous et à toutes les personnes qui vous sont chères : que chaque jour de cette année soit rempli d'espoir, de courage et de belles occasions de sourire. Que vos projets avancent, que vos efforts portent leurs fruits et que la sérénité accompagne votre chemin. Avec mes meilleurs vœux, " + NOM_PERSONNEL + ". Bonne et heureuse année 2027 !";
+      return "Je vous souhaite une merveilleuse année 2027. Que la santé vous accompagne, que la paix habite votre cœur et que chaque journée vous apporte sérénité et énergie. Que vos efforts portent leurs fruits, que vos projets prennent vie et que de nouvelles portes s'ouvrent devant vous. Que votre maison soit remplie d'amour, de respect et de moments précieux. Que les sourires soient nombreux, que les belles rencontres se multiplient. Que le courage vous accompagne dans les défis et que l'espoir vous guide. Que cette année vous apporte de belles occasions, des réussites durables et mille raisons de remercier la vie. Avec mes meilleurs vœux, " + NOM_PERSONNEL + ". Bonne et heureuse année 2027 !";
     }
 
     function speakWishes() {
-      if (!("speechSynthesis" in window)) {
-        voiceStatus.textContent = "La lecture vocale n'est pas prise en charge par ce navigateur.";
-        return;
-      }
+      if (!window.speechSynthesis) { voiceStatus.textContent = "La lecture vocale n'est pas disponible sur ce navigateur."; return; }
       window.speechSynthesis.cancel();
       currentUtterance = new SpeechSynthesisUtterance(getWishText());
-      currentUtterance.lang = "fr-FR";
-      currentUtterance.rate = 0.88;
-      currentUtterance.pitch = 1;
-      const voices = window.speechSynthesis.getVoices();
-      const frenchVoice = voices.find(v => v.lang.toLowerCase().startsWith("fr"));
+      currentUtterance.lang = "fr-FR"; currentUtterance.rate = 0.88; currentUtterance.pitch = 1;
+      const frenchVoice = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith("fr"));
       if (frenchVoice) currentUtterance.voice = frenchVoice;
-      currentUtterance.onstart = () => voiceStatus.textContent = "Lecture des vœux en cours…";
+      currentUtterance.onstart = () => voiceStatus.textContent = "Lecture de vos vœux en cours…";
       currentUtterance.onend = () => voiceStatus.textContent = "Lecture terminée. Bonne année 2027 !";
-      currentUtterance.onerror = () => voiceStatus.textContent = "La lecture a rencontré un problème. Appuyez sur Écouter pour réessayer.";
+      currentUtterance.onerror = () => voiceStatus.textContent = "Lecture indisponible. Appuyez sur Écouter pour réessayer.";
       window.speechSynthesis.speak(currentUtterance);
     }
 
+    // Mélodie instrumentale originale générée localement avec Web Audio.
+    let audioContext = null, musicTimer = null, noteIndex = 0;
+    const melody = [523.25,659.25,783.99,659.25,587.33,698.46,880,783.99,659.25,783.99,1046.5,783.99,698.46,659.25,587.33,523.25];
+    function playNote(freq, when, duration = 0.46) {
+      const osc = audioContext.createOscillator(), gain = audioContext.createGain();
+      osc.type = "sine"; osc.frequency.setValueAtTime(freq, when);
+      gain.gain.setValueAtTime(0.0001, when); gain.gain.exponentialRampToValueAtTime(0.085, when + 0.035); gain.gain.exponentialRampToValueAtTime(0.0001, when + duration);
+      osc.connect(gain); gain.connect(audioContext.destination); osc.start(when); osc.stop(when + duration + 0.03);
+    }
+    function startMusic() {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) { document.getElementById("musicStatus").textContent = "Musique non prise en charge sur cet appareil."; return; }
+      if (!audioContext) audioContext = new AudioCtx();
+      audioContext.resume().then(() => {
+        document.getElementById("musicStatus").textContent = "♫ Mélodie festive originale en cours";
+        const play = () => { playNote(melody[noteIndex % melody.length], audioContext.currentTime); if (noteIndex % 4 === 0) playNote(melody[noteIndex % melody.length] * 1.5, audioContext.currentTime + 0.04, 0.3); noteIndex++; };
+        play(); if (musicTimer) clearInterval(musicTimer); musicTimer = setInterval(play, 520);
+      });
+    }
+    function stopMusic() { if (musicTimer) clearInterval(musicTimer); musicTimer = null; if (audioContext) audioContext.suspend(); document.getElementById("musicStatus").textContent = "♫ Musique en pause"; }
+
     document.getElementById("revealBtn").addEventListener("click", () => {
-      panel.classList.add("show");
-      voiceControls.classList.add("show");
-      document.getElementById("revealBtn").textContent = "Mes vœux sont affichés";
-      speakWishes();
+      const overlay = document.getElementById("launchCount"), number = document.getElementById("launchNumber");
+      const button = document.getElementById("revealBtn"); button.disabled = true;
+      // Initialiser l'audio pendant le clic utilisateur pour respecter les règles d'autoplay.
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (AudioCtx && !audioContext) audioContext = new AudioCtx();
+      if (audioContext) audioContext.resume();
+      overlay.classList.add("show"); let count = 3; number.textContent = count;
+      const countdown = setInterval(() => {
+        count--;
+        if (count > 0) number.textContent = count;
+        else {
+          clearInterval(countdown); number.textContent = "✦";
+          startMusic(); panel.classList.add("show"); voiceControls.classList.add("show");
+          button.textContent = "Mes vœux sont affichés";
+          setTimeout(() => { overlay.classList.remove("show"); panel.scrollIntoView({ behavior: "smooth", block: "center" }); speakWishes(); button.disabled = false; }, 650);
+        }
+      }, 1000);
     });
 
     document.getElementById("playBtn").addEventListener("click", speakWishes);
@@ -189,10 +236,11 @@
           voiceStatus.textContent = "Lecture en pause.";
         }
       }
+      if (audioContext && audioContext.state === "running") stopMusic(); else if (audioContext) startMusic();
     });
     document.getElementById("stopBtn").addEventListener("click", () => {
       if ("speechSynthesis" in window) window.speechSynthesis.cancel();
-      voiceStatus.textContent = "Lecture arrêtée.";
+      stopMusic(); voiceStatus.textContent = "Lecture arrêtée.";
     });
 
     document.getElementById("shareBtn").addEventListener("click", async () => {
