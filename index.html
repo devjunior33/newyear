@@ -175,9 +175,16 @@
       if (!window.speechSynthesis) { voiceStatus.textContent = "La lecture vocale n'est pas disponible sur ce navigateur."; return; }
       window.speechSynthesis.cancel();
       currentUtterance = new SpeechSynthesisUtterance(getWishText());
-      currentUtterance.lang = "fr-FR"; currentUtterance.rate = 0.88; currentUtterance.pitch = 1;
-      const frenchVoice = window.speechSynthesis.getVoices().find(v => v.lang.toLowerCase().startsWith("fr"));
-      if (frenchVoice) currentUtterance.voice = frenchVoice;
+      currentUtterance.lang = "fr-FR";
+      // Lecture naturelle : débit modéré, intonation légèrement plus claire.
+      currentUtterance.rate = 0.94;
+      currentUtterance.pitch = 1.08;
+      currentUtterance.volume = 1;
+      const frenchVoices = window.speechSynthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith("fr"));
+      // Les noms des voix varient selon l'appareil : privilégier les voix identifiées comme féminines.
+      const femaleVoice = frenchVoices.find(v => /female|woman|femme|am[eé]lie|audrey|julie|claire|céline|celine|léa|lea|marie|alice|sophie|virginie|hortense|denise/i.test(v.name));
+      const selectedVoice = femaleVoice || frenchVoices.find(v => /fr-fr/i.test(v.lang)) || frenchVoices[0];
+      if (selectedVoice) currentUtterance.voice = selectedVoice;
       currentUtterance.onstart = () => voiceStatus.textContent = "Lecture de vos vœux en cours…";
       currentUtterance.onend = () => voiceStatus.textContent = "Lecture terminée. Bonne année 2027 !";
       currentUtterance.onerror = () => voiceStatus.textContent = "Lecture indisponible. Appuyez sur Écouter pour réessayer.";
